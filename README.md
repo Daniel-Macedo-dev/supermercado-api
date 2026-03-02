@@ -1,81 +1,203 @@
-# 🛒 Supermercado API 🛒
+# 🛒 Supermercado API
 
-Uma API RESTful desenvolvida em Java utilizando Spring Boot para gerenciar produtos de um supermercado. Este projeto demonstra conceitos de Programação Orientada a Objetos (POO), como herança, polimorfismo, encapsulamento e o uso de DTOs para transferência de dados.
+API REST desenvolvida em **Java com Spring Boot** para gerenciamento de produtos de supermercado.  
+O projeto foi criado para praticar conceitos de **Programação Orientada a Objetos**, como **herança**, **polimorfismo**, **encapsulamento** e uso de **DTOs**, além de operações de persistência com **JPA**.
+
+---
+
+## 📌 Visão Geral
+
+A **Supermercado API** foi desenvolvida como um projeto backend para gerenciamento de produtos, com foco em organização em camadas e modelagem orientada a objetos.
+
+O sistema permite:
+
+- cadastrar produtos
+- listar produtos cadastrados
+- buscar produtos por ID
+- atualizar informações
+- remover produtos
+- trabalhar com especialização de produtos por herança
+- utilizar H2 em desenvolvimento e MySQL em ambiente Docker
+
+---
+
+## 🧱 Tecnologias Utilizadas
+
+- **Java 21**
+- **Spring Boot 3.5.4**
+- **Spring Web**
+- **Spring Data JPA**
+- **H2 Database**
+- **MySQL**
+- **Lombok**
+- **Maven**
+- **Docker**
+- **Docker Compose**
+- **Postman**
+
+---
+
+## 🏛️ Estrutura do Projeto
+
+O projeto foi organizado para separar responsabilidades e facilitar manutenção.
+
+### Estrutura principal
+
+- `controller` — endpoints REST da aplicação
+- `service` — regras de negócio
+- `dto` — objetos de transferência de dados
+- `entities` — entidades do domínio
+- `repository` — repositórios JPA
+- `resources` — configurações da aplicação
 
 ---
 
 ## 🚀 Funcionalidades
 
-- Cadastro de produtos com categorias específicas (ex: bebidas)  
-- Listagem e consulta por ID  
-- Atualização e exclusão de produtos  
-- Uso de herança para especialização de produtos  
-- Camada de serviço com interface e implementação (`ProdutoService`, `ProdutoServiceImpl`)  
-- Persistência com banco de dados H2 (em memória)  
-- Testes via Postman  
+- Cadastro de produtos
+- Listagem de produtos
+- Consulta por ID
+- Atualização de produtos
+- Exclusão de produtos
+- Especialização de produtos com herança
+- Aplicação de polimorfismo no domínio
+- Uso de DTOs para troca de dados
+- Persistência com H2 em desenvolvimento
+- Suporte a MySQL em ambiente Docker
 
 ---
 
-## ⚙️ Tecnologias Utilizadas
+## 🧠 Conceitos Aplicados
 
-- Java 21  
-- Spring Boot  
-- Spring Data JPA  
-- Banco de dados H2 (desenvolvimento)  
-- Banco de dados MySQL (produção/local via Docker)  
-- Docker & Docker Compose  
-- Lombok  
-- Maven  
-- Postman  
+Este projeto foi construído com foco em prática de:
+
+- **Herança**
+- **Polimorfismo**
+- **Encapsulamento**
+- **DTOs**
+- **Arquitetura em camadas**
+- **Persistência com JPA**
 
 ---
 
-## ▶️ Como Executar
+## 🔗 Endpoints
 
-1. Clone o repositório:
+O projeto expõe endpoints de CRUD para produtos.
+
+### Produtos
+
+| Método | Endpoint | Descrição |
+|--------|----------|-----------|
+| GET | `/produtos` | Lista os produtos cadastrados |
+| GET | `/produtos/{id}` | Busca um produto por ID |
+| POST | `/produtos` | Cadastra um novo produto |
+| PUT | `/produtos/{id}` | Atualiza um produto existente |
+| DELETE | `/produtos/{id}` | Remove um produto |
+
+---
+
+## ⚙️ Como Executar o Projeto
+
+### Pré-requisitos
+
+Antes de iniciar, tenha instalado:
+
+- **Java 21**
+- **Maven**
+- **Docker** *(opcional, para MySQL)*
+- **Docker Compose** *(opcional)*
+
+---
+
+## ▶️ Executando com H2 (desenvolvimento)
+
+### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/Daniel-Macedo-dev/supermercado-api.git
 cd supermercado-api
-```
+````
 
-2. Compile e execute o projeto com Maven (H2 - em memória):
+### 2. Execute o projeto
+
 ```bash
 ./mvnw spring-boot:run
 ```
-3. Acesse o H2 Console (opcional):
-```bash
+
+### 3. Acesse a aplicação
+
+```text
+http://localhost:8080
+```
+
+### 4. Acesse o H2 Console (opcional)
+
+```text
 http://localhost:8080/h2-console
 ```
-- JDBC URL: jdbc:h2:mem:testdb
-- Usuário: sa
-- Senha: (deixe em branco)
 
-4. Teste os endpoints via Postman:
-```bash
-GET, POST, PUT, DELETE em http://localhost:8080/produtos
-```
-5. Rodando com MySQL via Docker (opcional):
+### Configuração do H2
+
+* **JDBC URL:** `jdbc:h2:mem:supermercado`
+* **Usuário:** `Daniel`
+* **Senha:** deixar em branco
+
+---
+
+## 🐳 Executando com MySQL via Docker
+
+### Subir os containers
+
 ```bash
 docker-compose build
 docker-compose up -d
 ```
-- Isso cria dois containers:
 
-      - supermercado-mysql → MySQL rodando com banco supermercado_api e usuário dedicado
+### Comportamento esperado
 
-      - supermercado-api → API Spring Boot conectada ao MySQL
+* um container para o **MySQL**
+* um container para a **API Spring Boot**
+* API disponível em `http://localhost:8080`
+* MySQL acessível em `localhost:3306`
 
-- A API estará disponível em: http://localhost:8080
+---
 
-- O MySQL estará acessível para ferramentas externas no host localhost, porta 3306
+## 🧪 Testando com Postman
 
-- Nota: Com essa opção, não é necessário configurar manualmente banco ou properties. O Docker cuida de inicializar tudo automaticamente.
+Você pode testar os endpoints com requisições para:
+
+```text
+http://localhost:8080/produtos
+```
+
+Métodos principais:
+
+* `GET`
+* `POST`
+* `PUT`
+* `DELETE`
+
+---
+
+## 🎯 Objetivos do Projeto
+
+Este projeto foi desenvolvido com foco em:
+
+* prática de backend com Java e Spring Boot
+* aplicação de conceitos de POO
+* uso de JPA com bancos diferentes por ambiente
+* organização da lógica em camadas
+* composição de portfólio com CRUD orientado a objetos
+
+---
 
 ## 🤝 Contribuições
 
-Contribuições são bem-vindas! Abra issues ou pull requests para melhorias, correções de bugs ou novas funcionalidades.
+Contribuições são bem-vindas.
+Abra uma issue ou pull request para sugerir melhorias, correções ou novas funcionalidades.
+
+---
 
 ## 📄 Licença
 
-Este projeto está licenciado sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+Este projeto está licenciado sob a **MIT License**. Veja o arquivo `LICENSE` para mais detalhes.
