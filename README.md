@@ -149,9 +149,10 @@ http://localhost:8080/h2-console
 
 ### Subir os containers
 
-Dentro de `supermercado-api/supermercado-api`, onde ficam o `Dockerfile` e o `docker-compose.yml`:
+Dentro de `supermercado-api/supermercado-api`, onde ficam o `Dockerfile` e o `docker-compose.yml`, copie `.env.example` para `.env` e troque os valores de `MYSQL_PASSWORD` (senha do usuário `supermercado_user`) e `MYSQL_ROOT_PASSWORD` (senha do root). O `docker-compose` lê o `.env` automaticamente e não sobe sem essas variáveis.
 
 ```bash
+cp .env.example .env   # edite o .env
 docker-compose build
 docker-compose up -d
 ```

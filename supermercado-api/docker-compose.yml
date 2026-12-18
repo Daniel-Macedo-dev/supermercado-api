@@ -6,8 +6,8 @@ services:
     environment:
       MYSQL_DATABASE: supermercado_api
       MYSQL_USER: supermercado_user
-      MYSQL_PASSWORD: daniel11
-      MYSQL_ROOT_PASSWORD: daniel11
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no arquivo .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina MYSQL_ROOT_PASSWORD no arquivo .env}
     ports:
       - "3306:3306"
     volumes:
@@ -23,7 +23,7 @@ services:
       SPRING_PROFILES_ACTIVE: mysql
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/supermercado_api?useSSL=false&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: supermercado_user
-      SPRING_DATASOURCE_PASSWORD: daniel11
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD:?defina MYSQL_PASSWORD no arquivo .env}
     depends_on:
       - mysql
 
