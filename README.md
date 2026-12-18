@@ -1,11 +1,11 @@
-# 🛒 Supermercado API
+# Supermercado API
 
 API REST desenvolvida em **Java com Spring Boot** para gerenciamento de produtos de supermercado.  
 O projeto foi criado para praticar conceitos de **Programação Orientada a Objetos**, como **herança**, **polimorfismo**, **encapsulamento** e uso de **DTOs**, além de operações de persistência com **JPA**.
 
 ---
 
-## 📌 Visão Geral
+## Visão Geral
 
 A **Supermercado API** foi desenvolvida como um projeto backend para gerenciamento de produtos, com foco em organização em camadas e modelagem orientada a objetos.
 
@@ -21,7 +21,7 @@ O sistema permite:
 
 ---
 
-## 🧱 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 - **Java 21**
 - **Spring Boot 3.5.4**
@@ -37,7 +37,7 @@ O sistema permite:
 
 ---
 
-## 🏛️ Estrutura do Projeto
+## Estrutura do Projeto
 
 O projeto foi organizado para separar responsabilidades e facilitar manutenção.
 
@@ -52,7 +52,7 @@ O projeto foi organizado para separar responsabilidades e facilitar manutenção
 
 ---
 
-## 🚀 Funcionalidades
+## Funcionalidades
 
 - Cadastro de produtos
 - Listagem de produtos
@@ -67,7 +67,7 @@ O projeto foi organizado para separar responsabilidades e facilitar manutenção
 
 ---
 
-## 🧠 Conceitos Aplicados
+## Conceitos Aplicados
 
 Este projeto foi construído com foco em prática de:
 
@@ -80,7 +80,7 @@ Este projeto foi construído com foco em prática de:
 
 ---
 
-## 🔗 Endpoints
+## Endpoints
 
 O projeto expõe endpoints de CRUD para produtos.
 
@@ -92,11 +92,12 @@ O projeto expõe endpoints de CRUD para produtos.
 | GET | `/produtos/{id}` | Busca um produto por ID |
 | POST | `/produtos` | Cadastra um novo produto |
 | PUT | `/produtos/{id}` | Atualiza um produto existente |
+| PATCH | `/produtos/{id}` | Atualiza campos de um produto |
 | DELETE | `/produtos/{id}` | Remove um produto |
 
 ---
 
-## ⚙️ Como Executar o Projeto
+## Como Executar o Projeto
 
 ### Pré-requisitos
 
@@ -109,14 +110,14 @@ Antes de iniciar, tenha instalado:
 
 ---
 
-## ▶️ Executando com H2 (desenvolvimento)
+## Executando com H2 (desenvolvimento)
 
 ### 1. Clone o repositório
 
 ```bash
 git clone https://github.com/Daniel-Macedo-dev/supermercado-api.git
-cd supermercado-api
-````
+cd supermercado-api/supermercado-api   # o projeto Maven fica na subpasta
+```
 
 ### 2. Execute o projeto
 
@@ -144,9 +145,11 @@ http://localhost:8080/h2-console
 
 ---
 
-## 🐳 Executando com MySQL via Docker
+## Executando com MySQL via Docker
 
 ### Subir os containers
+
+Dentro de `supermercado-api/supermercado-api`, onde ficam o `Dockerfile` e o `docker-compose.yml`:
 
 ```bash
 docker-compose build
@@ -162,7 +165,7 @@ docker-compose up -d
 
 ---
 
-## 🧪 Testando com Postman
+## Testando com Postman
 
 Você pode testar os endpoints com requisições para:
 
@@ -175,11 +178,12 @@ Métodos principais:
 * `GET`
 * `POST`
 * `PUT`
+* `PATCH`
 * `DELETE`
 
 ---
 
-## 🎯 Objetivos do Projeto
+## Objetivos do Projeto
 
 Este projeto foi desenvolvido com foco em:
 
@@ -191,13 +195,13 @@ Este projeto foi desenvolvido com foco em:
 
 ---
 
-## 🤝 Contribuições
+## Contribuições
 
 Contribuições são bem-vindas.
 Abra uma issue ou pull request para sugerir melhorias, correções ou novas funcionalidades.
 
 ---
 
-## 📄 Licença
+## Licença
 
 Este projeto está licenciado sob a **MIT License**. Veja o arquivo `LICENSE` para mais detalhes.
